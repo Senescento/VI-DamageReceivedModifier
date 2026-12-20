@@ -8,6 +8,8 @@
 // Each frame it compares health and armor to last frame's; on a drop it works out what hurt you from the game's
 // own "damaged by" signals and removes an extra (percent/100 * drop) from the same pool.
 // Health changes made by game scripts (drugs, pills, arrests, story beats) are not hits and get no extra.
+// A single-frame drop of 140 HP or more that leaves you at 5 HP or less is a scripted "survive at 1 HP" hit and also
+// gets no extra (explosions excepted), so a story scene can't be turned into a death.
 //
 // Settings live in DamageReceivedModifier.ini beside the .asi. The file is
 // re-read automatically within a second of being saved, so you can edit it
