@@ -1,0 +1,27 @@
+// Puts the version into the .asi's file properties (Details tab).
+#include "version.h"
+#include <winver.h>
+
+VS_VERSION_INFO VERSIONINFO
+ FILEVERSION    DRM_VERSION_MAJOR, DRM_VERSION_MINOR, DRM_VERSION_PATCH, 0
+ PRODUCTVERSION DRM_VERSION_MAJOR, DRM_VERSION_MINOR, DRM_VERSION_PATCH, 0
+ FILEOS         VOS_NT_WINDOWS32
+ FILETYPE       VFT_DLL
+BEGIN
+    BLOCK "StringFileInfo"
+    BEGIN
+        BLOCK "040904B0"
+        BEGIN
+            VALUE "FileDescription", "Damage Received Modifier (ViceHook plugin)"
+            VALUE "FileVersion",     DRM_VERSION_STR
+            VALUE "ProductName",     "Damage Received Modifier"
+            VALUE "ProductVersion",  DRM_VERSION_STR
+            VALUE "OriginalFilename","DamageReceivedModifier.asi"
+            VALUE "LegalCopyright",  "MIT License"
+        END
+    END
+    BLOCK "VarFileInfo"
+    BEGIN
+        VALUE "Translation", 0x0409, 0x04B0
+    END
+END
