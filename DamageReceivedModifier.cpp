@@ -49,6 +49,12 @@ static bool  g_modLethal = true;      // false: the extra damage can never take 
 // Body armor is vital 1 (PED::VI_GET_PED_VITAL); -1 means "no armor".
 static const int kArmorVital = 1;
 
+// Scripted "survive at 1 HP" hits: a story scene can knock you from full health to 1 HP in a single frame (seen as
+// 150 -> 1). That is the game keeping you alive on purpose, so the mod must not add its extra on top and kill you.
+// A hit that big which leaves you at kGuardLeftMax HP or less gets no extra (explosions excepted).
+static const float kGuardMinDrop = 140.0f;
+static const float kGuardLeftMax = 5.0f;
+
 static bool readStamp(FILETIME& out) {
     WIN32_FILE_ATTRIBUTE_DATA d;
     if (!GetFileAttributesExA(g_iniPath, GetFileExInfoStandard, &d)) {
@@ -457,6 +463,16 @@ static void scriptMain() {
                 Signals s; readSignals(me, s);
                 src = classify(s, armorDropped);
                 factor = g_srcFactor[src];
+                if (drop >= kGuardMinDrop && hp <= kGuardLeftMax && src != SRC_EXPLOSION) {
+                    if (g_log) {
+                        char l[160];
+                        snprintf(l, sizeof(l), "DamageReceivedModifier: [guard f=%u] drop %.1f left %.1f HP, looks scripted: no extra",
+                                 g_frame.load(), drop, hp);
+                        logLine(l);
+                    }
+                    factor = 0.0f;
+                    carry = 0.0f;
+                }
             }
             float extra = drop * factor + spill + carry;
             int   whole = (int)extra;
