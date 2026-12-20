@@ -39,7 +39,7 @@ static const char* kSrcKey[SRC_COUNT]  = { "GunshotPercent", "MeleePercent", "Ve
 static bool  g_enabled   = true;      // mod on
 static float g_srcPct[SRC_COUNT];     // percent per source (a source with no ini line gets 0)
 static float g_srcFactor[SRC_COUNT];  // the same as a factor (percent / 100)
-static float g_armorFactor  = 2.0f;   // +200% damage to body armor
+static float g_armorFactor  = 0.0f;   // percent / 100 for body armor
 static DWORD g_toggleKey = VK_PRIOR;  // Page Up (F9/F10 are used by the game)
 static DWORD g_lethalKey = VK_NEXT;   // Page Down: turns ModDamageLethal on/off
 static bool  g_log       = false;     // per-hit logging off
@@ -123,10 +123,10 @@ static float readPercent(const char* key, float fallbackPct) {
 
 static void loadConfig(bool announce) {
     readIniFile();
-    float armorPct  = readPercent("ArmorPercent",  200.0f);
+    // A missing or blank line means no extra, for armor and for every damage type.
+    float armorPct  = readPercent("ArmorPercent",  0.0f);
     for (int i = 0; i < SRC_COUNT; i++) {
-        // A missing or blank line means no extra. Unrecognized damage (SRC_OTHER) is never amplified, because
-        // scripted story hits end up there.
+        // Unrecognized damage (SRC_OTHER) is never amplified, because scripted story hits end up there.
         g_srcPct[i]    = (i == SRC_OTHER) ? 0.0f : readPercent(kSrcKey[i], 0.0f);
         g_srcFactor[i] = g_srcPct[i] / 100.0f;
     }
