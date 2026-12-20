@@ -35,16 +35,16 @@ static const char* kSrcName[SRC_COUNT] = { "gunshot", "melee", "vehicle", "explo
 static const char* kSrcKey[SRC_COUNT]  = { "GunshotPercent", "MeleePercent", "VehiclePercent", "ExplosionPercent",
                                            "FirePercent", "FallPercent", "" };   // "other" has no ini line: always 0
 
-// Defaults, used when the ini is missing or lacks a setting.
-static bool  g_enabled   = true;      // on
+// Starting values; loadConfig() replaces them from the ini.
+static bool  g_enabled   = true;      // mod on
 static float g_srcPct[SRC_COUNT];     // percent per source (a source with no ini line gets 0)
 static float g_srcFactor[SRC_COUNT];  // the same as a factor (percent / 100)
 static float g_armorFactor  = 2.0f;   // +200% damage to body armor
-static DWORD g_toggleKey = VK_PRIOR;   // Page Up (F9/F10 are used by the game)
-static DWORD g_lethalKey = VK_NEXT;  // Page Down: turns ModDamageLethal on/off
+static DWORD g_toggleKey = VK_PRIOR;  // Page Up (F9/F10 are used by the game)
+static DWORD g_lethalKey = VK_NEXT;   // Page Down: turns ModDamageLethal on/off
 static bool  g_log       = false;     // per-hit logging off
-static bool  g_logSources = false;     // diagnostic: log what looks like the damage source
-static bool  g_modLethal = true;    // false: the extra damage can never take health below 1
+static bool  g_logSources = false;    // diagnostic: log the raw damage-source signals
+static bool  g_modLethal = true;      // false: the extra damage can never take health below 1
 
 // Body armor is vital 1 (PED::VI_GET_PED_VITAL); -1 means "no armor".
 static const int kArmorVital = 1;
@@ -109,7 +109,7 @@ static int readInt(const char* key, int def) {
     return atoi(buf);
 }
 
-// A missing or blank line gives fallbackPct.
+// Reads a percentage (0 to 1000, decimals allowed). A missing or blank line gives fallbackPct.
 static float readPercent(const char* key, float fallbackPct) {
     char buf[32];
     if (!iniGet(key, buf, sizeof(buf))) buf[0] = '\0';
