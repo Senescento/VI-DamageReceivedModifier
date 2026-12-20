@@ -1,0 +1,36 @@
+name: Build Damage Received Modifier
+
+on:
+  push:
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Set up x64 MSVC
+        uses: ilammy/msvc-dev-cmd@v1
+        with:
+          arch: x64
+
+      - name: Build Damage Received Modifier.asi
+        shell: cmd
+        run: cl /nologo /LD /EHsc /O2 /std:c++17 /ISDK\inc DamageReceivedModifier.cpp /Fe:DamageReceivedModifier.asi /link /LIBPATH:SDK\lib ViceHook.lib
+
+      - name: Show SHA-256 of the built files
+        shell: pwsh
+        run: |
+          foreach ($f in 'DamageReceivedModifier.asi', 'DamageReceivedModifier.ini') {
+            $h = (Get-FileHash $f -Algorithm SHA256).Hash.ToLower()
+            "$h  $f" | Tee-Object -FilePath $env:GITHUB_STEP_SUMMARY -Append
+          }
+
+      - name: Upload plugin
+        uses: actions/upload-artifact@v4
+        with:
+          name: DamageReceivedModifier
+          path: |
+            DamageReceivedModifier.asi
+            DamageReceivedModifier.ini
