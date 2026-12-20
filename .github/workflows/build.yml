@@ -24,7 +24,7 @@ jobs:
       - name: Show SHA-256 of the built files
         shell: pwsh
         run: |
-          foreach ($f in 'DamageReceivedModifier.asi', 'DamageReceivedModifier.ini', 'DamageReceivedModifier.manifest.ini') {
+          foreach ($f in 'DamageReceivedModifier.asi', 'DamageReceivedModifier.ini') {
             $h = (Get-FileHash $f -Algorithm SHA256).Hash.ToLower()
             "$h  $f" | Tee-Object -FilePath $env:GITHUB_STEP_SUMMARY -Append
           }
@@ -36,4 +36,3 @@ jobs:
           path: |
             DamageReceivedModifier.asi
             DamageReceivedModifier.ini
-            DamageReceivedModifier.manifest.ini
