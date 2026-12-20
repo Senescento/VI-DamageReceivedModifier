@@ -2,6 +2,8 @@
 
 A ViceHook plugin for GTA VI PC ports that increases difficulty by increasing received damage.
 
+The default settings are intended to make the game significantly harder while still being fair. If it's too hard, adjust the settings outlined below.
+
 Each hit adds extra damage equal to a configurable percent of the vanilla hit damage:
 
 - 0% is the vanilla received hit damage
