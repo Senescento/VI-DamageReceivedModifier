@@ -17,12 +17,14 @@ jobs:
 
       - name: Build Damage Received Modifier.asi
         shell: cmd
-        run: cl /nologo /LD /EHsc /O2 /std:c++17 /ISDK\inc DamageReceivedModifier.cpp /Fe:DamageReceivedModifier.asi /link /LIBPATH:SDK\lib ViceHook.lib
+        run: |
+          rc /nologo DamageReceivedModifier.rc
+          cl /nologo /LD /EHsc /O2 /std:c++17 /ISDK\inc DamageReceivedModifier.cpp DamageReceivedModifier.res /Fe:DamageReceivedModifier.asi /link /LIBPATH:SDK\lib ViceHook.lib
 
       - name: Show SHA-256 of the built files
         shell: pwsh
         run: |
-          foreach ($f in 'DamageReceivedModifier.asi', 'DamageReceivedModifier.ini') {
+          foreach ($f in 'DamageReceivedModifier.asi', 'DamageReceivedModifier.ini', 'DamageReceivedModifier.manifest.ini') {
             $h = (Get-FileHash $f -Algorithm SHA256).Hash.ToLower()
             "$h  $f" | Tee-Object -FilePath $env:GITHUB_STEP_SUMMARY -Append
           }
@@ -34,3 +36,4 @@ jobs:
           path: |
             DamageReceivedModifier.asi
             DamageReceivedModifier.ini
+            DamageReceivedModifier.manifest.ini
