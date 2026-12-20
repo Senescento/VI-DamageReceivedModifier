@@ -1,12 +1,12 @@
 # VI - Damage Received Modifier
 
-A ViceHook plugin for GTA VI PC ports that makes the damage you take hurt more, by a percentage per damage type.
+A ViceHook plugin for GTA VI PC ports that increases difficulty by increasing received damage.
 
-Each hit adds extra damage equal to the hit times the percentage:
+Each hit adds extra damage equal to a configurable percent of the vanilla hit damage:
 
-- 0% is the vanilla hit cost
-- 100% makes a hit cost double
-- 200% makes a hit cost triple
+- 0% is the vanilla received hit damage
+- 100% makes received hit damage double
+- 200% makes received hit damage triple
 
 Some health changes are exempt, such as from certain scripted moments in missions or from drug use. Unexpected behavior can still occur.
 
